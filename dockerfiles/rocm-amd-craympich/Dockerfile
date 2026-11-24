@@ -11,7 +11,9 @@ RUN yum -y --setopt=tsflags=nodocs update && yum clean all
 RUN yum -y install gcc gcc-c++ xz bzip2 patch diffutils file make git python38 procps
 
 # Pinned spack to v1.2.2
-RUN git clone https://github.com/spack/spack.git /home/runner/spack && cd /home/runner/spack && git checkout 3e19345b6e12f5ff1b874f4059622fc6a1fd804a
+RUN bash -l -c "\
+    git clone --depth=1 --revision 3e19345b6e12f5ff1b874f4059622fc6a1fd804a \
+    https://github.com/spack/spack.git /home/runner/spack"
 RUN echo -e "export SPACK_ROOT=/home/runner/spack\nsource /home/runner/spack/share/spack/setup-env.sh\n" >> /home/runner/.bashrc
 RUN bash -l -c "spack config add config:build_jobs:64"
 # Pinned spack-packages to v2026.10.1
