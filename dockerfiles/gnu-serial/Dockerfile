@@ -18,6 +18,7 @@ USER runner
 
 # Pinned spack to v1.2.2
 RUN bash -l -c "\
+    mkdir -p /home/runner/spack && \
     cd /home/runner/spack && \
     git init && \
     git remote add origin https://github.com/spack/spack.git && \
