@@ -32,9 +32,14 @@ DEPLOYS = [
         "production": True,
     },
     {
-        "image_name": "ubi9-oneapi-2024.2",
+        "image_name": "ubi9-oneapi-2024.2.1",
         "dockerfile": "oneapi",
-        "build_args": {"compiler_version": "@2024.2"},
+        "build_args":
+        {
+            "compiler_version": "@2024.2.1",
+            "mpi_version": "@2021.18.0",
+            "mkl_version": "@2024.2.2"
+        },
         "production": True,
     },
     {

@@ -32,6 +32,7 @@ RUN bash -l -c "\
     spack clean --downloads"
 
 ARG mpi_version=
+ARG mkl_version=
 
 RUN mkdir /home/runner/environment
 # Consider using here-documents once we get to Buildah 1.33.0+
@@ -56,7 +57,7 @@ spack:\n\
     - zlib\n\
     - intel-oneapi-mpi${mpi_version}\n\
     - matio\n\
-    - intel-oneapi-mkl\n\
+    - intel-oneapi-mkl${mkl_version}\n\
     - fmt\n\
     - unzip\n\
     - googletest\n\
